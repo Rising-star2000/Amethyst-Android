@@ -145,8 +145,6 @@ public class MainMenuFragment extends Fragment {
         mOpenDirectoryButton.setOnClickListener(v -> {
             if (Tools.isDemoProfile(v.getContext())) {
                 hasNoOnlineProfileDialog(getActivity(), getString(R.string.demo_unsupported), getString(R.string.change_account));
-            } else if (!hasOnlineProfile()) {
-                hasNoOnlineProfileDialog(requireActivity());
             } else {
                 openPath(v.getContext(), getCurrentProfileDirectory(), false);
             }
