@@ -10,6 +10,9 @@ on:
       - 'l10n_v3_openjdk'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-22.04
@@ -22,13 +25,20 @@ jobs:
         with:
           submodules: "recursive"
 
+      - name: Set up JDK 8 (for MioLibPatcher toolchain)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '8'
+
       - name: Set up JDK 21
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '21'
 
       - name: Get JRE 8
+        continue-on-error: true
         uses: dawidd6/action-download-artifact@v9
         with:
           workflow: build.yml
@@ -67,15 +77,30 @@ jobs:
           mv app_pojavlauncher/build/outputs/apk/debug/app_pojavlauncher-debug.apk out/app-debug.apk
           md5sum out/app-debug.apk > out/app-debug.md5
 
-      - name: Upload debug APK
+      - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: app-debug (recommended)
           path: out/app-debug.*
 
-      - name: Upload release APK
+      - name: Upload release APK artifact
         if: ${{ hashFiles('out/app-release.apk') != '' }}
         uses: actions/upload-artifact@v4
         with:
           name: app-release
           path: out/app-release.*
+
+      - name: Publish Debug APK to GitHub Release
+        if: ${{ github.event_name != 'pull_request' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="latest-mediatek-debug"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" out/app-debug.apk out/app-debug.md5 --clobber
+          else
+            gh release create "$TAG" out/app-debug.apk out/app-debug.md5 \
+              --prerelease \
+              --title "Amethyst MediaTek Debug Build (Latest)" \
+              --notes "Automated debug APK build from commit ${{ github.sha }}. Download app-debug.apk below to install on your Android device."
+          fi
