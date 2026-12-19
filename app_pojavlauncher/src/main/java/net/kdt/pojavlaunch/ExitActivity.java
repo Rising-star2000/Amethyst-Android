@@ -12,6 +12,10 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import net.kdt.pojavlaunch.crash.CrashLogManager;
+
+import java.io.File;
+
 @Keep
 public class ExitActivity extends AppCompatActivity {
 
@@ -28,10 +32,21 @@ public class ExitActivity extends AppCompatActivity {
         }
 
         int message = isSignal ? R.string.mcn_signal_title : R.string.mcn_exit_title;
+        String dialogMessage = getString(message, code);
+        try {
+            File gameDir = Tools.DIR_GAME_NEW != null ? new File(Tools.DIR_GAME_NEW) : null;
+            CrashLogManager.CrashDiagnosis diagnosis = CrashLogManager.analyzeLatestCrash(gameDir);
+            if (diagnosis != null) {
+                dialogMessage = dialogMessage + "\n\n" + diagnosis.formatForDialog();
+            }
+        } catch (Throwable ignored) {
+        }
 
         new AlertDialog.Builder(this)
-                .setMessage(getString(message,code))
+                .setTitle("Game Exit Diagnostics")
+                .setMessage(dialogMessage)
                 .setPositiveButton(R.string.main_share_logs, (dialog, which) -> shareLog(this))
+                .setNegativeButton(android.R.string.ok, null)
                 .setOnDismissListener(dialog -> ExitActivity.this.finish())
                 .show();
     }

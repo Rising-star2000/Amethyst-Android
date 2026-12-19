@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background_app"
+    android:padding="12dp">
+
+    <!-- Status / Mali Warning Card -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_dark_card"
+        android:padding="12dp"
+        android:layout_marginBottom="10dp">
+
+        <TextView
+            android:id="@+id/shaders_loader_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Checking shader loader..."
+            android:textColor="@color/primary_text"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/shaders_gpu_notice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Not all desktop shaders work on mobile GPUs. Use MobileGlues and lightweight shaders on MediaTek Mali for best stability."
+            android:textColor="@color/secondary_text"
+            android:textSize="11sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Shader Quality:"
+                android:textColor="@color/secondary_text"
+                android:textSize="12sp"
+                android:layout_marginEnd="8dp" />
+
+            <Spinner
+                android:id="@+id/shaders_quality_spinner"
+                android:layout_width="0dp"
+                android:layout_height="36dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dark_chip"
+                android:paddingHorizontal="8dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Action Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <Button
+            android:id="@+id/shaders_import_btn"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_weight="1.2"
+            android:layout_marginEnd="6dp"
+            android:text="Import Shader ZIP"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/shaders_disable_all_btn"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/bg_dark_chip"
+            android:text="Disable Shaders"
+            android:textAllCaps="false"
+            android:textColor="@color/primary_text"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/shaders_refresh_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:background="@drawable/bg_dark_chip"
+            android:text="Refresh"
+            android:textAllCaps="false"
+            android:textColor="@color/primary_text"
+            android:textSize="12sp"
+            android:paddingHorizontal="12dp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/shaders_empty_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="No shader packs installed. Import a .zip shader pack or browse GitHub."
+        android:textColor="@color/secondary_text"
+        android:textSize="13sp"
+        android:gravity="center"
+        android:padding="24dp"
+        android:visibility="gone" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/shaders_recycler"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>

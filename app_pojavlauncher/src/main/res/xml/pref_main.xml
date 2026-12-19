@@ -72,8 +72,15 @@
         android:key="microphone_permission_request"
         />
 
-
-
-
+    <PreferenceCategory android:title="Appearance &amp; Diagnostics">
+        <Preference
+            android:key="launcher_accent_color_picker"
+            android:title="@string/preference_accent_color_title"
+            android:summary="@string/preference_accent_color_summary" />
+        <Preference
+            android:key="crash_diagnostics_shortcut"
+            android:title="@string/preference_crash_diagnostics_title"
+            android:summary="@string/preference_crash_diagnostics_summary" />
+    </PreferenceCategory>
 
 </PreferenceScreen>

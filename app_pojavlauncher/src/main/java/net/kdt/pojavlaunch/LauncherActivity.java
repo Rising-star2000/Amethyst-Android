@@ -17,6 +17,7 @@ import android.provider.OpenableColumns;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageButton;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -36,11 +37,18 @@ import net.kdt.pojavlaunch.contracts.OpenDocumentWithExtension;
 import net.kdt.pojavlaunch.extra.ExtraConstants;
 import net.kdt.pojavlaunch.extra.ExtraCore;
 import net.kdt.pojavlaunch.extra.ExtraListener;
+import net.kdt.pojavlaunch.fragments.GitHubBrowserFragment;
+import net.kdt.pojavlaunch.fragments.GraphicsFragment;
 import net.kdt.pojavlaunch.fragments.MainMenuFragment;
 import net.kdt.pojavlaunch.fragments.MicrosoftLoginFragment;
+import net.kdt.pojavlaunch.fragments.ModsFragment;
+import net.kdt.pojavlaunch.fragments.ResourcePacksFragment;
 import net.kdt.pojavlaunch.fragments.SelectAuthFragment;
+import net.kdt.pojavlaunch.fragments.ShadersFragment;
+import net.kdt.pojavlaunch.fragments.VersionsFragment;
 import net.kdt.pojavlaunch.lifecycle.ContextAwareDoneListener;
 import net.kdt.pojavlaunch.lifecycle.ContextExecutor;
+import net.kdt.pojavlaunch.mediatek.AccentThemeManager;
 import net.kdt.pojavlaunch.modloaders.LWJGL3ifyUtils;
 import net.kdt.pojavlaunch.modloaders.modpacks.ModloaderInstallTracker;
 import net.kdt.pojavlaunch.modloaders.modpacks.api.CommonApi;
@@ -68,11 +76,17 @@ import java.io.InputStream;
 import java.lang.ref.WeakReference;
 import java.security.NoSuchAlgorithmException;
 import java.text.ParseException;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 public class LauncherActivity extends BaseActivity {
     public static final String SETTING_FRAGMENT_TAG = "SETTINGS_FRAGMENT";
+
+    public enum Section {
+        HOME, VERSIONS, MODS, SHADERS, RESOURCE_PACKS, GITHUB, GRAPHICS, SETTINGS
+    }
 
     public final ActivityResultLauncher<Object> modInstallerLauncher =
             registerForActivityResult(new OpenDocumentWithExtension("jar"), (data)->{
@@ -133,6 +147,8 @@ public class LauncherActivity extends BaseActivity {
     private ProgressServiceKeeper mProgressServiceKeeper;
     private ModloaderInstallTracker mInstallTracker;
     private NotificationManager mNotificationManager;
+    private final Map<Section, TextView> mNavTabs = new EnumMap<Section, TextView>(Section.class);
+    private Section mCurrentSection = Section.HOME;
 
     /* Allows to switch from one button "type" to another */
     private final FragmentManager.FragmentLifecycleCallbacks mFragmentCallbackListener = new FragmentManager.FragmentLifecycleCallbacks() {
@@ -140,6 +156,7 @@ public class LauncherActivity extends BaseActivity {
         public void onFragmentResumed(@NonNull FragmentManager fm, @NonNull Fragment f) {
             mSettingsButton.setImageDrawable(ContextCompat.getDrawable(getBaseContext(), f instanceof MainMenuFragment
                     ? R.drawable.ic_menu_settings : R.drawable.ic_menu_home));
+            updateCurrentSectionFromFragment(f);
         }
     };
 
@@ -163,10 +180,10 @@ public class LauncherActivity extends BaseActivity {
     private final View.OnClickListener mSettingButtonListener = v -> {
         Fragment fragment = getSupportFragmentManager().findFragmentById(mFragmentView.getId());
         if(fragment instanceof MainMenuFragment){
-            Tools.swapFragment(this, LauncherPreferenceFragment.class, SETTING_FRAGMENT_TAG, null);
+            navigateToSection(Section.SETTINGS);
         } else{
             // The setting button doubles as a home button now
-            Tools.backToMainMenu(this);
+            navigateToSection(Section.HOME);
         }
     };
 
@@ -326,6 +343,8 @@ public class LauncherActivity extends BaseActivity {
         );
         getWindow().setBackgroundDrawable(null);
         bindViews();
+        setupNavigationBar();
+        applyAccentTheme();
         checkNotificationPermission();
         mNotificationManager = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         ProgressKeeper.addTaskCountListener(mDoubleLaunchPreventionListener);
@@ -480,6 +499,113 @@ public class LauncherActivity extends BaseActivity {
             mRequestMicrophonePermissionRunnable = new WeakReference<>(onSuccessRunnable);
         }
         mRequestMicrophonePermissionLauncher.launch(Manifest.permission.RECORD_AUDIO);
+    }
+
+    private void setupNavigationBar() {
+        mNavTabs.put(Section.HOME, findViewById(R.id.nav_home));
+        mNavTabs.put(Section.VERSIONS, findViewById(R.id.nav_versions));
+        mNavTabs.put(Section.MODS, findViewById(R.id.nav_mods));
+        mNavTabs.put(Section.SHADERS, findViewById(R.id.nav_shaders));
+        mNavTabs.put(Section.RESOURCE_PACKS, findViewById(R.id.nav_resource_packs));
+        mNavTabs.put(Section.GITHUB, findViewById(R.id.nav_github));
+        mNavTabs.put(Section.GRAPHICS, findViewById(R.id.nav_graphics));
+        mNavTabs.put(Section.SETTINGS, findViewById(R.id.nav_settings));
+
+        for (final Map.Entry<Section, TextView> entry : mNavTabs.entrySet()) {
+            TextView tab = entry.getValue();
+            if (tab != null) {
+                tab.setOnClickListener(v -> navigateToSection(entry.getKey()));
+            }
+        }
+    }
+
+    public void navigateToSection(Section section) {
+        if (section == null) return;
+        FragmentManager fm = getSupportFragmentManager();
+        if (section == Section.HOME) {
+            fm.popBackStack("ROOT", 0);
+            mCurrentSection = Section.HOME;
+            applyAccentTheme();
+            return;
+        }
+        Class<? extends Fragment> targetClass;
+        String tag;
+        switch (section) {
+            case VERSIONS:
+                targetClass = VersionsFragment.class;
+                tag = VersionsFragment.TAG;
+                break;
+            case MODS:
+                targetClass = ModsFragment.class;
+                tag = ModsFragment.TAG;
+                break;
+            case SHADERS:
+                targetClass = ShadersFragment.class;
+                tag = ShadersFragment.TAG;
+                break;
+            case RESOURCE_PACKS:
+                targetClass = ResourcePacksFragment.class;
+                tag = ResourcePacksFragment.TAG;
+                break;
+            case GITHUB:
+                targetClass = GitHubBrowserFragment.class;
+                tag = GitHubBrowserFragment.TAG;
+                break;
+            case GRAPHICS:
+                targetClass = GraphicsFragment.class;
+                tag = GraphicsFragment.TAG;
+                break;
+            case SETTINGS:
+            default:
+                targetClass = LauncherPreferenceFragment.class;
+                tag = SETTING_FRAGMENT_TAG;
+                break;
+        }
+        Fragment current = fm.findFragmentById(mFragmentView.getId());
+        if (current != null && current.getClass().equals(targetClass)) {
+            mCurrentSection = section;
+            applyAccentTheme();
+            return;
+        }
+        fm.popBackStack("ROOT", 0);
+        fm.beginTransaction()
+                .setReorderingAllowed(true)
+                .addToBackStack(tag)
+                .replace(R.id.container_fragment, targetClass, null, tag)
+                .commit();
+        mCurrentSection = section;
+        applyAccentTheme();
+    }
+
+    private void updateCurrentSectionFromFragment(Fragment f) {
+        if (f instanceof MainMenuFragment) mCurrentSection = Section.HOME;
+        else if (f instanceof VersionsFragment) mCurrentSection = Section.VERSIONS;
+        else if (f instanceof ModsFragment) mCurrentSection = Section.MODS;
+        else if (f instanceof ShadersFragment) mCurrentSection = Section.SHADERS;
+        else if (f instanceof ResourcePacksFragment) mCurrentSection = Section.RESOURCE_PACKS;
+        else if (f instanceof GitHubBrowserFragment) mCurrentSection = Section.GITHUB;
+        else if (f instanceof GraphicsFragment) mCurrentSection = Section.GRAPHICS;
+        else if (f instanceof LauncherPreferenceFragment) mCurrentSection = Section.SETTINGS;
+        applyAccentTheme();
+    }
+
+    public void applyAccentTheme() {
+        float radius = getResources().getDisplayMetrics().density * 10f;
+        for (Map.Entry<Section, TextView> entry : mNavTabs.entrySet()) {
+            TextView tab = entry.getValue();
+            if (tab == null) continue;
+            if (entry.getKey() == mCurrentSection) {
+                AccentThemeManager.applyAccentRoundedBackground(tab, radius, false);
+                tab.setTextColor(AccentThemeManager.getAccentColor());
+            } else {
+                tab.setBackground(null);
+                tab.setTextColor(ContextCompat.getColor(this, R.color.secondary_text));
+            }
+        }
+        Fragment current = getSupportFragmentManager().findFragmentById(R.id.container_fragment);
+        if (current instanceof MainMenuFragment) {
+            ((MainMenuFragment) current).refreshDashboard();
+        }
     }
 
     /** Stuff all the view boilerplate here */

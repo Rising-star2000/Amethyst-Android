@@ -517,4 +517,24 @@
     <string name="angelica_found_sfpew_notice">Angelica mod found, Simple FPE Wrapper not needed</string>
     <string name="use_angle_checkbox">Use ANGLE (might help FPS)</string>
 
+    <!-- MediaTek-Optimized Custom Launcher Navigation & Sections -->
+    <string name="nav_home">Home</string>
+    <string name="nav_versions">Versions</string>
+    <string name="nav_mods">Mods</string>
+    <string name="nav_shaders">Shaders</string>
+    <string name="nav_resource_packs">Resource Packs</string>
+    <string name="nav_github">GitHub</string>
+    <string name="nav_graphics">Graphics</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="home_setup_summary">Active Setup</string>
+    <string name="home_gpu_summary">GPU &amp; Hardware Status</string>
+    <string name="home_quick_actions">Quick Actions</string>
+    <string name="home_crash_logs">Crash Logs &amp; Diagnostics</string>
+
+    <string name="preference_accent_color_title">Launcher Accent Color</string>
+    <string name="preference_accent_color_summary">Customize the dark theme highlight color</string>
+    <string name="preference_crash_diagnostics_title">Crash Logs &amp; Diagnostics</string>
+    <string name="preference_crash_diagnostics_summary">Inspect latestlog.txt and crash-reports with automatic diagnostics</string>
+
 </resources>

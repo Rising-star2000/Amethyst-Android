@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_app"
+    android:clipToPadding="false"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- GPU & Hardware Inspector Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_dark_card"
+            android:padding="14dp"
+            android:layout_marginBottom="10dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="GPU &amp; Hardware Inspector"
+                    android:textColor="@color/secondary_text"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:textAllCaps="true" />
+
+                <Button
+                    android:id="@+id/gfx_view_ext_btn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:background="@drawable/bg_dark_chip"
+                    android:text="Extensions"
+                    android:textAllCaps="false"
+                    android:textColor="@color/primary_text"
+                    android:textSize="11sp"
+                    android:paddingHorizontal="10dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/gfx_gpu_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Detecting GPU..."
+                android:textColor="@color/primary_text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/gfx_gpu_info_body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/secondary_text"
+                android:textSize="12sp"
+                android:lineSpacingExtra="2dp" />
+
+            <TextView
+                android:id="@+id/gfx_thermal_banner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_badge_ok"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="6dp"
+                android:text="Thermal: Checking..."
+                android:textColor="@color/status_ok"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Rendering Backend Selector Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_dark_card"
+            android:padding="14dp"
+            android:layout_marginBottom="10dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Rendering Backend Selector"
+                android:textColor="@color/secondary_text"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textAllCaps="true" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:layout_marginBottom="8dp"
+                android:text="Unsupported backends are disabled automatically and cannot be selected."
+                android:textColor="@color/secondary_text"
+                android:textSize="11sp" />
+
+            <LinearLayout
+                android:id="@+id/gfx_backends_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <CheckBox
+                android:id="@+id/gfx_angle_checkbox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Use ANGLE translation layer (optional, test on target device)"
+                android:textColor="@color/primary_text"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+
+                <Button
+                    android:id="@+id/gfx_apply_renderer_btn"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_weight="1.2"
+                    android:layout_marginEnd="6dp"
+                    android:text="Apply Renderer"
+                    android:textAllCaps="false"
+                    android:textStyle="bold"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/gfx_advanced_mg_btn"
+                    android:layout_width="0dp"
+                    android:layout_height="38dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_dark_chip"
+                    android:text="MG Settings"
+                    android:textAllCaps="false"
+                    android:textColor="@color/primary_text"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- MediaTek Performance Presets Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_dark_card"
+            android:padding="14dp"
+            android:layout_marginBottom="10dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="MediaTek Performance Presets"
+                android:textColor="@color/secondary_text"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textAllCaps="true"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/preset_perf_btn"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_dark_chip"
+                    android:text="Performance"
+                    android:textAllCaps="false"
+                    android:textColor="@color/primary_text"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/preset_balanced_btn"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_dark_chip"
+                    android:text="Balanced"
+                    android:textAllCaps="false"
+                    android:textColor="@color/primary_text"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/preset_visual_btn"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_dark_chip"
+                    android:text="Visual"
+                    android:textAllCaps="false"
+                    android:textColor="@color/primary_text"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/preset_description_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Balanced: Moderate resolution (85%), Fancy graphics, steady FPS."
+                android:textColor="@color/secondary_text"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <!-- Fine-Tune Controls Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_dark_card"
+            android:padding="14dp"
+            android:layout_marginBottom="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Fine-Tune Mobile Graphics"
+                android:textColor="@color/secondary_text"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textAllCaps="true"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/gfx_res_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Resolution Scale: 85%"
+                android:textColor="@color/primary_text"
+                android:textSize="12sp" />
+            <SeekBar
+                android:id="@+id/gfx_res_seekbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="50"
+                android:progress="35"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/gfx_rd_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Render Distance: 10 chunks"
+                android:textColor="@color/primary_text"
+                android:textSize="12sp" />
+            <SeekBar
+                android:id="@+id/gfx_rd_seekbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="22"
+                android:progress="8"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/gfx_ed_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Entity Distance: 100%"
+                android:textColor="@color/primary_text"
+                android:textSize="12sp" />
+            <SeekBar
+                android:id="@+id/gfx_ed_seekbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="150"
+                android:progress="50"
+                android:layout_marginBottom="8dp" />
+
+            <TextView
+                android:id="@+id/gfx_ram_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="RAM Allocation: 2048 MB"
+                android:textColor="@color/primary_text"
+                android:textSize="12sp" />
+            <SeekBar
+                android:id="@+id/gfx_ram_seekbar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:max="3584"
+                android:progress="1536"
+                android:layout_marginBottom="10dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="6dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="FPS Limit"
+                        android:textColor="@color/secondary_text"
+                        android:textSize="11sp" />
+                    <Spinner
+                        android:id="@+id/gfx_fps_spinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="36dp"
+                        android:background="@drawable/bg_dark_chip" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Particles"
+                        android:textColor="@color/secondary_text"
+                        android:textSize="11sp" />
+                    <Spinner
+                        android:id="@+id/gfx_particles_spinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="36dp"
+                        android:background="@drawable/bg_dark_chip" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="6dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Mipmap / Textures"
+                        android:textColor="@color/secondary_text"
+                        android:textSize="11sp" />
+                    <Spinner
+                        android:id="@+id/gfx_mipmap_spinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="36dp"
+                        android:background="@drawable/bg_dark_chip" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Shader Quality"
+                        android:textColor="@color/secondary_text"
+                        android:textSize="11sp" />
+                    <Spinner
+                        android:id="@+id/gfx_shader_q_spinner"
+                        android:layout_width="match_parent"
+                        android:layout_height="36dp"
+                        android:background="@drawable/bg_dark_chip" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <Switch
+                android:id="@+id/gfx_vsync_switch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="VSync (reduces tearing &amp; heat)"
+                android:textColor="@color/primary_text"
+                android:textSize="12sp"
+                android:paddingVertical="4dp" />
+
+            <Switch
+                android:id="@+id/gfx_sustained_switch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Android Sustained Performance Mode (thermal-safe)"
+                android:textColor="@color/primary_text"
+                android:textSize="12sp"
+                android:paddingVertical="4dp" />
+
+            <Button
+                android:id="@+id/gfx_apply_settings_btn"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="10dp"
+                android:text="Apply Graphics Settings"
+                android:textAllCaps="false"
+                android:textStyle="bold"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

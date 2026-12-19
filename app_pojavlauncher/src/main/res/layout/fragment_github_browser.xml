@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background_app"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_dark_card"
+        android:padding="12dp"
+        android:layout_marginBottom="8dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="GitHub Mod &amp; Pack Browser"
+            android:textColor="@color/primary_text"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Search repositories or enter owner/repo or a full github.com URL. Downloads are validated and never executed automatically."
+            android:textColor="@color/secondary_text"
+            android:textSize="11sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
+
+            <EditText
+                android:id="@+id/gh_search_input"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_dark_input"
+                android:hint="Search or paste owner/repo URL"
+                android:textColor="@color/primary_text"
+                android:textColorHint="@color/secondary_text"
+                android:textSize="13sp"
+                android:paddingHorizontal="10dp"
+                android:singleLine="true"
+                android:layout_marginEnd="6dp" />
+
+            <Button
+                android:id="@+id/gh_search_btn"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="Go"
+                android:textAllCaps="false"
+                android:textStyle="bold"
+                android:textSize="12sp"
+                android:paddingHorizontal="16dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
+
+            <TextView
+                android:id="@+id/gh_chip_mods"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mods"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="5dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_dark_chip"
+                android:textColor="@color/primary_text"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/gh_chip_shaders"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Shaders"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="5dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_dark_chip"
+                android:textColor="@color/secondary_text"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/gh_chip_resources"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Resource Packs"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="5dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_dark_chip"
+                android:textColor="@color/secondary_text"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/gh_chip_perf"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Perf"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="5dp"
+                android:background="@drawable/bg_dark_chip"
+                android:textColor="@color/secondary_text"
+                android:clickable="true"
+                android:focusable="true" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/gh_status_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Enter a search query or GitHub repository URL."
+        android:textColor="@color/secondary_text"
+        android:textSize="12sp"
+        android:paddingBottom="6dp" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/gh_recycler"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>
