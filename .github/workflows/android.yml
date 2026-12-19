@@ -13,6 +13,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-22.04
@@ -98,6 +102,7 @@ jobs:
           TAG="latest-mediatek-debug"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" out/app-debug.apk out/app-debug.md5 --clobber
+            gh release edit "$TAG" --notes "Automated debug APK build from commit ${{ github.sha }}. Download app-debug.apk below to install on your Android device."
           else
             gh release create "$TAG" out/app-debug.apk out/app-debug.md5 \
               --prerelease \
